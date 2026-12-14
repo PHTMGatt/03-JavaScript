@@ -1,6 +1,15 @@
 // Get a reference to the #add-employees-btn element
 const addEmployeesBtn = document.querySelector("#add-employees-btn");
 
+// A salary has to be a number from start to end ($ and commas are fine).
+// Anything else, including Cancel, counts as 0.
+const toSalary = function (text) {
+  const typed = (text ?? "").trim();
+  if (!/^\$?\s*((\d{1,3}(,\d{3})+|\d+)(\.\d+)?|\.\d+)$/.test(typed)) return 0;
+  const value = Number(typed.replace(/[$,\s]/g, ""));
+  return Number.isFinite(value) ? value : 0;
+};
+
 // Collect employee data
 const collectEmployees = function () {
   // TODO: Get user input to create and return an array of employee objects
@@ -13,11 +22,10 @@ const collectEmployees = function () {
     let lastName = prompt("Enter employee last name:");
     let salary = prompt("Enter employee salary:");
 
-    // Cancel gives null, and text that is not a number counts as 0.
     const employee = {
       firstName: firstName ?? "",
       lastName: lastName ?? "",
-      salary: Number.parseFloat(salary) || 0,
+      salary: toSalary(salary),
     };
 
     employees.push(employee);

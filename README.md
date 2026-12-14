@@ -10,7 +10,7 @@ Early coursework by Bryen Gatt, January 2025. The page, its styles and the table
 
 Open `index.html` in a browser and click **Add Employees**. There is nothing to install.
 
-A salary that is not a number counts as $0. Open the browser console to see the average and the winner.
+A salary that is not a whole number or decimal (`$` and commas are fine) counts as $0. Open the browser console to see the average and the winner.
 
 ## What I learned
 
