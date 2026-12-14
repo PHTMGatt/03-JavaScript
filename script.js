@@ -4,10 +4,7 @@ const addEmployeesBtn = document.querySelector("#add-employees-btn");
 // Collect employee data
 const collectEmployees = function () {
   // TODO: Get user input to create and return an array of employee objects
-  const employees = [
-  ];
-
- // let employee = { firstName: "", lastName: "", salary: 0 };
+  const employees = [];
 
   let addEmployee = true;
   while (addEmployee) {
@@ -16,15 +13,12 @@ const collectEmployees = function () {
     let lastName = prompt("Enter employee last name:");
     let salary = prompt("Enter employee salary:");
 
-    
-
-
-   const employee = {
-      firstName: firstName,
-      lastName: lastName,
-      salary: parseInt(salary),
-   };
-
+    // Cancel gives null, and text that is not a number counts as 0.
+    const employee = {
+      firstName: firstName ?? "",
+      lastName: lastName ?? "",
+      salary: Number.parseFloat(salary) || 0,
+    };
 
     employees.push(employee);
 
